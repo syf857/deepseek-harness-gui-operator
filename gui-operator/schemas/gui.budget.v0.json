@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:dsh:gui:budget:v0",
+  "title": "M3 current-bundle budget grant and usage plan",
+  "description": "The Host/Agent Loop owns final prompt, history, tool schema and output reservation. This plan only covers the sidecar current ObservationBundle. Required main image and necessary control information are never silently dropped; optional slots may be dropped with accounting; a plan that cannot hold the main image is BUDGET_EXCEEDED before any model action. Provider usage is recorded separately and may be null when the provider does not return it.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": "gui.budget/v0"},
+    "episode_id": {"type": "string"},
+    "observation_id": {"type": ["string", "null"]},
+    "grant_id": {"type": "string"},
+    "model_route": {"type": ["string", "null"]},
+    "allocation_from_host": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "current_bundle_allowance": {"type": "integer", "minimum": 0},
+        "history_output_and_schema_owner": {"type": "string"},
+        "occupied_history_tokens": {"type": ["integer", "null"]},
+        "output_reserve_tokens": {"type": ["integer", "null"]},
+        "tool_schema_reserve_tokens": {"type": ["integer", "null"]}
+      },
+      "required": ["current_bundle_allowance", "history_output_and_schema_owner"]
+    },
+    "caps": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "image": {"type": "integer", "minimum": 0},
+        "ocr": {"type": "integer", "minimum": 0},
+        "grounding": {"type": "integer", "minimum": 0},
+        "total": {"type": "integer", "minimum": 0}
+      },
+      "required": ["image", "ocr", "grounding", "total"]
+    },
+    "reserved": {"type": "integer", "minimum": 0},
+    "slots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "slot": {"enum": ["main_image", "ocr", "grounding"]},
+          "required": {"type": "boolean"},
+          "estimate": {"type": "integer", "minimum": 0},
+          "prio": {"type": "integer", "minimum": 0},
+          "status": {"enum": ["reserved", "dropped"]},
+          "reason": {"type": ["string", "null"]},
+          "method": {"type": "string"}
+        },
+        "required": ["slot", "required", "estimate", "prio", "status"]
+      }
+    },
+    "dropped": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "slot": {"type": "string"},
+          "reason": {"type": "string"},
+          "tokens_before": {"type": "integer", "minimum": 0}
+        },
+        "required": ["slot", "reason"]
+      }
+    },
+    "image_estimate_method": {"type": "string"},
+    "required_slots": {"type": "array", "items": {"type": "string"}},
+    "created_at": {"type": "number"},
+    "policy_version": {"type": "string"}
+  },
+  "required": ["schema_version", "episode_id", "allocation_from_host", "caps", "reserved", "slots", "dropped", "image_estimate_method"]
+}

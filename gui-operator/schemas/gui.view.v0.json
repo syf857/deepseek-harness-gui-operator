@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:dsh:gui:view:v0",
+  "title": "M1 project view and route-preview transform",
+  "description": "A deterministic crop/rotation/scale/letterbox from native screen_px into a view image, plus its route-preview transform. screen_px remains the only action coordinate space. Rounding is half-up at the final transform boundary.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "view_id": { "type": "string" },
+    "raw_frame_id": { "type": "string" },
+    "episode_id": { "type": "string" },
+    "rendering": { "enum": ["raw", "scaffolded", "crop"] },
+    "raw_frame_hash": { "type": "string" },
+    "transform": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "source_rect": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "x": { "type": "integer" },
+            "y": { "type": "integer" },
+            "width": { "type": "integer" },
+            "height": { "type": "integer" }
+          },
+          "required": ["x", "y", "width", "height"]
+        },
+        "scale": { "type": "number", "exclusiveMinimum": 0 },
+        "rotation_degrees": { "enum": [0, 90, 180, 270] },
+        "letterbox": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "pad_x": { "type": "integer" },
+            "pad_y": { "type": "integer" },
+            "width": { "type": "integer" },
+            "height": { "type": "integer" }
+          },
+          "required": ["pad_x", "pad_y", "width", "height"]
+        },
+        "resampling": { "enum": ["nearest", "bilinear", "bicubic", "lanczos"] },
+        "algorithm_version": { "type": "string" },
+        "output": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "width": { "type": "integer" },
+            "height": { "type": "integer" }
+          },
+          "required": ["width", "height"]
+        },
+        "route_projection": {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "provider": { "type": "string" },
+            "model": { "type": "string" },
+            "preview_width": { "type": "integer" },
+            "preview_height": { "type": "integer" },
+            "preview_media_type": { "type": "string" },
+            "preview_hash": { "type": "string" },
+            "preview_handle_text_sha256": { "type": "string" },
+            "actual_pixels_verified": { "type": "boolean" }
+          }
+        }
+      },
+      "required": ["source_rect", "scale", "rotation_degrees", "letterbox", "resampling", "algorithm_version", "output"]
+    },
+    "overlay_manifest": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "grid": { "type": ["object", "null"] },
+        "prev_action": { "type": ["object", "null"] },
+        "som_boxes": { "type": "array", "items": { "type": "object" } },
+        "algorithm_version": { "type": "string" }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "source_class": { "enum": ["SCREEN_RAW", "SCREEN_DERIVED", "AGENT_GENERATED"] },
+        "visual_purity": { "enum": ["P0", "P1"] },
+        "chain": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["source_class", "visual_purity", "chain"]
+    }
+  },
+  "required": ["view_id", "raw_frame_id", "rendering", "transform", "overlay_manifest", "provenance"]
+}

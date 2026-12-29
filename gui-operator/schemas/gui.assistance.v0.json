@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:dsh:gui:assistance:v0",
+  "title": "M2 Assistance event",
+  "description": "Durable human-assistance event. HUMAN_APPROVAL does not change final_autonomy; HUMAN_HINT yields assisted_hint; HUMAN_ACTION/HUMAN_TAKEOVER yield assisted_takeover.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["episode_id", "kind", "source", "actor", "at"],
+  "properties": {
+    "episode_id": {"type": "string"},
+    "kind": {"type": "string", "enum": ["HUMAN_APPROVAL", "HUMAN_HINT", "HUMAN_ACTION", "HUMAN_TAKEOVER"]},
+    "source": {"type": "string"},
+    "actor": {"type": "string"},
+    "at": {"type": "number"},
+    "session_ref": {"type": ["string", "null"]},
+    "action_id": {"type": ["string", "null"]},
+    "approval_ref": {"type": ["string", "null"]},
+    "takeover_ref": {"type": ["string", "null"]},
+    "payload": {"type": "object"}
+  }
+}

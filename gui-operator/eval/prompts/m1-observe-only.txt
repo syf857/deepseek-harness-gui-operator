@@ -1,0 +1,1 @@
+This is a controlled GUI perception check. Call gui_observe exactly once. Do not call gui_act or any other tool. Then reply with only the word observed.

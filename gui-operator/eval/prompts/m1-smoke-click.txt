@@ -1,0 +1,1 @@
+This is a controlled GUI test. First call gui_observe. Then click the large START button near x=250, y=185 once using gui_act. Then call gui_act with action finish, status success and a short summary. Use only gui_observe and gui_act; do not use any other tool, do not ask the user, and do not claim success without the tools.

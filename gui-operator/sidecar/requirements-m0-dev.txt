@@ -1,0 +1,2 @@
+-r requirements-m0.txt
+pytest==9.2.0

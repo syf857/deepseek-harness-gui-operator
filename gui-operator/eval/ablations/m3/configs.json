@@ -1,0 +1,101 @@
+{
+  "schema_version": "gui.m3-ablation-configs/v0",
+  "status": "pre-registered",
+  "created_at": "2026-12-28T17:20:00+08:00",
+  "scope": "M3 development/integration ablation on a pre-registered stratified frozen slice",
+  "slice": "eval/ablations/m3/frozen-slice8.jsonl",
+  "slice_selection": "one deterministic first task per frozen category (drag,error,file,form,long,navigation,scroll,tabs), selected before any M3 run",
+  "reps": 3,
+  "first_run_is_primary": true,
+  "primary_analysis": "Per-task success and budget/dropped outcomes; usage/cost reported only where the provider returns usage. Simulated-policy runs validate the harness and configuration, not autonomous VLM pass@1.",
+  "configs": [
+    {
+      "id": "p1_baseline",
+      "perception_profile": "p1_scaffolded",
+      "tips": "v1",
+      "history_images": 2,
+      "tool_result_window": 8,
+      "compress_every": 8,
+      "bundle_allowance": 6000
+    },
+    {
+      "id": "p0_raw",
+      "perception_profile": "p0_raw",
+      "tips": "v1",
+      "history_images": 2,
+      "tool_result_window": 8,
+      "compress_every": 8,
+      "bundle_allowance": 6000
+    },
+    {
+      "id": "p1_no_tips",
+      "perception_profile": "p1_scaffolded",
+      "tips": "off",
+      "history_images": 2,
+      "tool_result_window": 8,
+      "compress_every": 8,
+      "bundle_allowance": 6000
+    },
+    {
+      "id": "p1_history1",
+      "perception_profile": "p1_scaffolded",
+      "tips": "v1",
+      "history_images": 1,
+      "tool_result_window": 4,
+      "compress_every": 8,
+      "bundle_allowance": 6000
+    }
+  ],
+  "excluded_or_deferred": [
+    "P1 vs P2: P2 grounding route is not delivered; no independent route/model version/cost validation, recorded as a change gap",
+    "real-VLM full 120x3 four-config batch is complete; p0_scaffolded, p1_no_som and p1_resolution are pre-registered 2026-12-29 supplemental variants in this file",
+    "FrameHub reuse variant: not yet in a pre-registered supplemental batch"
+  ],
+  "supplemental": {
+    "status": "pre-registered-supplemental",
+    "created_at": "2026-12-29T11:30:00+08:00",
+    "reason": "M3 G4 names P0/raw vs P0/scaffolded and grid/action-marker variants; the reduced 2026-12-28 pre-registration excluded them. This supplemental batch is registered before execution after the user asked to complete the remaining non-human M3 matrix.",
+    "slice": "eval/tasks/m2-fixture/frozen120.jsonl (full 120)",
+    "reps": 3,
+    "configs": [
+      {
+        "id": "p0_scaffolded",
+        "perception_profile": "p0_scaffolded",
+        "tips": "v1",
+        "history_images": 2,
+        "tool_result_window": 8,
+        "compress_every": 8,
+        "bundle_allowance": 6000,
+        "comparison": "P0/raw vs P0/scaffolded (grid/action markers without OCR/SoM)"
+      },
+      {
+        "id": "p1_no_som",
+        "perception_profile": "p1_scaffolded",
+        "tips": "v1",
+        "history_images": 2,
+        "tool_result_window": 8,
+        "compress_every": 8,
+        "bundle_allowance": 6000,
+        "env": {
+          "GUI_OPERATOR_SCAFFOLD_SOM_BOXES": "0"
+        },
+        "comparison": "P1 baseline with SoM overlay boxes disabled; grid/action marker and OCR refs remain"
+      },
+      {
+        "id": "p1_resolution",
+        "perception_profile": "p1_scaffolded",
+        "tips": "v1",
+        "history_images": 2,
+        "tool_result_window": 8,
+        "compress_every": 8,
+        "bundle_allowance": 6000,
+        "env": {
+          "M2_XEPHYR_SCREEN": "2560x1600",
+          "M2_WIDTH": "2560",
+          "M2_HEIGHT": "1600"
+        },
+        "comparison": "P1 baseline on a 2560x1600 display with the same 1280x800 target fixture; tests route-preview/resolution scaling and grounding, not a UI relayout"
+      }
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "@local/m4-command",
+  "version": "0.1.0-m4",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "dsh": {"plugin": "index.js"}
+}

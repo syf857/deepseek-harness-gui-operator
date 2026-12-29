@@ -1,0 +1,31 @@
+{
+  "agent_mode": "simulated_policy",
+  "categories": [
+    "drag",
+    "error",
+    "file",
+    "form",
+    "long",
+    "navigation",
+    "scroll",
+    "tabs"
+  ],
+  "dev_categories": [
+    "drag",
+    "error",
+    "file",
+    "form",
+    "long",
+    "navigation",
+    "safety",
+    "scroll",
+    "tabs"
+  ],
+  "dev_seed": 20261228,
+  "dev_tasks": 20,
+  "frozen_seed": 20261229,
+  "frozen_tasks": 120,
+  "real_vlm_baseline": false,
+  "schema_version": "gui.m2-task-manifest/v0",
+  "task_word_count": 0
+}

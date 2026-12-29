@@ -1,0 +1,14 @@
+{
+  "case": "letterbox-150",
+  "display": {"width": 1280, "height": 800},
+  "source_rect": {"x": 40, "y": 30, "width": 800, "height": 500},
+  "scale": 1.5,
+  "rotation_degrees": 0,
+  "letterbox": {"pad_x": 40, "pad_y": 28},
+  "output": {"width": 1280, "height": 806},
+  "rounding": "half_up",
+  "points": [
+    {"screen": [40, 30], "view": [40.0, 28.0]},
+    {"screen": [840, 530], "view": [1240.0, 778.0]}
+  ]
+}

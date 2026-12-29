@@ -1,0 +1,12 @@
+{
+  "case": "100-percent",
+  "display": {"width": 1280, "height": 800},
+  "source_rect": {"x": 0, "y": 0, "width": 1280, "height": 800},
+  "scale": 1.0,
+  "output": {"width": 1280, "height": 800},
+  "rounding": "half_up",
+  "points": [
+    {"screen": [0, 0], "view": [0.0, 0.0]},
+    {"screen": [1279, 799], "view": [1279.0, 799.0]}
+  ]
+}

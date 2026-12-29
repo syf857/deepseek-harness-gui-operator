@@ -1,0 +1,43 @@
+{
+  "schema_version": "gui.m5-timing-fixture/v0",
+  "clock_domains": {
+    "screen": "screen_capture_monotonic",
+    "audio": "audio_device_0_monotonic"
+  },
+  "pairs": [
+    {
+      "id": "pulse-1",
+      "screen_monotonic": 100.01,
+      "audio_monotonic": 100.018,
+      "truth_offset_ms": 8
+    },
+    {
+      "id": "pulse-2",
+      "screen_monotonic": 101.01,
+      "audio_monotonic": 101.017,
+      "truth_offset_ms": 7
+    },
+    {
+      "id": "pulse-3",
+      "screen_monotonic": 102.01,
+      "audio_monotonic": 102.021,
+      "truth_offset_ms": 11
+    },
+    {
+      "id": "pulse-4",
+      "screen_monotonic": 103.01,
+      "audio_monotonic": 103.016,
+      "truth_offset_ms": 6
+    },
+    {
+      "id": "pulse-5",
+      "screen_monotonic": 104.01,
+      "audio_monotonic": 104.02,
+      "truth_offset_ms": 10
+    }
+  ],
+  "preregistered_tolerance": {
+    "median_ms": 100.0,
+    "p95_abs_ms": 200.0
+  }
+}

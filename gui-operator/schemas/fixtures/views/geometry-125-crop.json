@@ -1,0 +1,12 @@
+{
+  "case": "crop-125",
+  "display": {"width": 1280, "height": 800},
+  "source_rect": {"x": 100, "y": 80, "width": 640, "height": 400},
+  "scale": 1.25,
+  "output": {"width": 800, "height": 500},
+  "rounding": "half_up",
+  "points": [
+    {"screen": [100, 80], "view": [0.0, 0.0]},
+    {"screen": [739, 479], "view": [798.75, 498.75]}
+  ]
+}

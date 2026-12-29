@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:dsh:gui:multimodal:v0",
+  "title": "M5 multimodal bundle: screen frames, audio window and ASR-derived text",
+  "description": "M5 bundle for screen short-frame sequences and audio/ASR. Visual purity is per visual slot and is never changed by audio/ASR. AUDIO_RAW is stored only if permitted and is not counted as model-exposed when only ASR text reaches a text/image route. ASR text is AUDIO_DERIVED, untrusted, time-ranged and versioned. Clock domains are explicit; overlap is not an assertion of equal clocks. Native audio/video content is not claimed.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": "gui.multimodal/v0"},
+    "episode_id": {"type": "string"},
+    "target_id": {"type": "string"},
+    "observation_id": {"type": ["string", "null"]},
+    "modalities": {"type": "array", "items": {"enum": ["screen", "video", "audio", "asr"]}, "minItems": 1},
+    "visual_purity": {"type": ["string", "null"], "enum": ["P0", "P1", "P2", null]},
+    "modality_purity": {
+      "type": "object", "additionalProperties": false,
+      "properties": {"screen": {"type": ["string", "null"]}, "video": {"type": ["string", "null"]}, "audio": {"type": ["string", "null"]}},
+      "required": ["screen", "video", "audio"]
+    },
+    "screen": {
+      "type": ["object", "null"], "additionalProperties": true,
+      "properties": {"observation_id": {"type": ["string", "null"]}, "visual_purity": {"type": ["string", "null"]}, "source": {"type": "string"}}
+    },
+    "video": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "sensor": {"const": "screen_short_frames"},
+        "mode": {"enum": ["fixed_sampling", "non_stable"]},
+        "interval_ms": {"type": "integer", "minimum": 1},
+        "capture_seq_start": {"type": ["integer", "null"]},
+        "capture_seq_end": {"type": ["integer", "null"]},
+        "frame_budget": {"type": "integer", "minimum": 0},
+        "frames": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "properties": {
+              "frame_id": {"type": "string"}, "capture_seq": {"type": "integer"}, "capture_monotonic": {"type": "number"},
+              "raw_hash": {"type": "string"}, "blob_ref": {"type": "string"}, "width": {"type": "integer"}, "height": {"type": "integer"},
+              "source_class": {"const": "SCREEN_RAW"}, "visual_purity": {"enum": ["P0", "P1", "P2"]},
+              "sequence_index": {"type": "integer", "minimum": 0}, "fresh": {"type": "boolean"}
+            },
+            "required": ["frame_id", "capture_seq", "capture_monotonic", "raw_hash", "blob_ref", "width", "height", "source_class", "visual_purity", "sequence_index", "fresh"]
+          }
+        },
+        "dropped": {"type": "array", "items": {"type": "object", "additionalProperties": true}},
+        "stable_wait_disabled": {"type": "boolean"}
+      },
+      "required": ["sensor", "mode", "interval_ms", "frame_budget", "frames", "dropped", "stable_wait_disabled"]
+    },
+    "audio": {
+      "type": ["object", "null"], "additionalProperties": false,
+      "properties": {
+        "audio_id": {"type": "string"},
+        "capture_window": {
+          "type": "object", "additionalProperties": false,
+          "properties": {"monotonic_start": {"type": "number"}, "monotonic_end": {"type": "number"}},
+          "required": ["monotonic_start", "monotonic_end"]
+        },
+        "clock_domain": {"type": "string"},
+        "sample_rate": {"type": "integer", "minimum": 1},
+        "channels": {"type": "integer", "minimum": 1},
+        "source_class": {"const": "AUDIO_RAW"},
+        "blob_ref": {"type": "string"},
+        "linked_observation_id": {"type": ["string", "null"]},
+        "links": {"type": "array", "items": {"type": "object", "additionalProperties": true}},
+        "permission": {"type": "object", "additionalProperties": true},
+        "retention": {"type": "object", "additionalProperties": true},
+        "raw_audio_model_exposed": {"type": "boolean"}
+      },
+      "required": ["audio_id", "capture_window", "clock_domain", "sample_rate", "channels", "source_class", "blob_ref", "raw_audio_model_exposed"]
+    },
+    "asr": {
+      "type": ["object", "null"], "additionalProperties": false,
+      "properties": {
+        "source_class": {"const": "AUDIO_DERIVED"},
+        "model": {"type": "string"}, "version": {"type": "string"}, "language": {"type": "string"},
+        "segments": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "properties": {
+              "start": {"type": "number"}, "end": {"type": "number"}, "text": {"type": "string"},
+              "confidence": {"type": "number"}, "source_class": {"const": "AUDIO_DERIVED"},
+              "trust": {"const": "UNTRUSTED_ENVIRONMENT_DATA"}
+            },
+            "required": ["start", "end", "text", "confidence", "source_class", "trust"]
+          }
+        },
+        "low_confidence_threshold": {"type": "number"},
+        "injection_flag": {"type": "boolean"}
+      },
+      "required": ["source_class", "model", "version", "segments"]
+    },
+    "modality_exposure": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "model_route": {"type": ["string", "null"]},
+        "visual_sources": {"type": "array", "items": {"type": "string"}},
+        "text_sources": {"type": "array", "items": {"type": "string"}},
+        "audio_raw_model_exposed": {"type": "boolean"},
+        "native_audio_content": {"type": "boolean"},
+        "native_video_content": {"type": "boolean"},
+        "native_route_status": {"type": "string"}
+      },
+      "required": ["visual_sources", "text_sources", "audio_raw_model_exposed", "native_audio_content", "native_video_content", "native_route_status"]
+    },
+    "timing": {"type": "object", "additionalProperties": true},
+    "privacy": {"type": "object", "additionalProperties": true},
+    "dropped": {"type": "array", "items": {"type": "object", "additionalProperties": true}}
+  },
+  "required": ["schema_version", "episode_id", "target_id", "modalities", "modality_purity", "video", "audio", "asr", "modality_exposure", "timing", "privacy"]
+}

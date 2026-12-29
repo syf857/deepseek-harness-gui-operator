@@ -1,0 +1,66 @@
+{
+  "schema_version": "gui.observation/v0",
+  "observation_id": "obs_00000001",
+  "episode_id": "ep_0a1b2c3d4e5f",
+  "target_id": "vm_linux_0/display_0",
+  "visual_purity": "P0",
+  "modalities": [
+    "screen"
+  ],
+  "sources": [
+    "SCREEN_RAW"
+  ],
+  "slots": [
+    {
+      "sensor": "capture",
+      "kind": "image",
+      "ref": "blob:sha256:43f910b2b23d72f093912f9e104c730f5fe0fd1ef6aa1f0f770a4f96221e1b1c",
+      "raw_frame_id": "f00000001",
+      "view_id": "view_raw_00000001",
+      "rendering": "raw",
+      "provenance": {
+        "source_class": "SCREEN_RAW",
+        "visual_purity": "P0",
+        "chain": [
+          "capture"
+        ],
+        "raw_frame_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "geometry": {
+        "space": "screen_px",
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800
+      },
+      "tokens_estimate": 0,
+      "prio": 0
+    }
+  ],
+  "events": [],
+  "control_hints": [],
+  "perception": {
+    "profile": "p0_raw",
+    "rendering": "raw",
+    "ocr_dropped": false,
+    "ocr_required": false
+  },
+  "stability": {
+    "stable": true,
+    "required_frames": 1,
+    "observed_frames": 1,
+    "capture_seqs": [
+      1
+    ],
+    "diff_ratios": [],
+    "threshold": 0.01,
+    "algorithm": "pixel-diff-rgb/1",
+    "timeout_ms": 3000,
+    "elapsed_ms": 10.0,
+    "timed_out": false
+  },
+  "control": {
+    "previous_action": null,
+    "source": "AGENT_GENERATED"
+  }
+}

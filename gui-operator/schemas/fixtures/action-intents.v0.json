@@ -1,0 +1,40 @@
+{
+  "schema_version": "gui.action-intents/v0",
+  "states": [
+    "RECEIVED",
+    "VALIDATED",
+    "POLICY_CHECKED",
+    "LEASE_ACQUIRED",
+    "PREPARED",
+    "DISPATCHED",
+    "RESULT_RECORDED",
+    "DENIED",
+    "FAILED_BEFORE_DISPATCH",
+    "OUTCOME_UNKNOWN"
+  ],
+  "normal_success": [
+    "RECEIVED",
+    "VALIDATED",
+    "POLICY_CHECKED",
+    "LEASE_ACQUIRED",
+    "PREPARED",
+    "DISPATCHED",
+    "RESULT_RECORDED"
+  ],
+  "terminal": [
+    "RESULT_RECORDED",
+    "DENIED",
+    "FAILED_BEFORE_DISPATCH",
+    "OUTCOME_UNKNOWN"
+  ],
+  "zero_input_failure": [
+    "RECEIVED",
+    "FAILED_BEFORE_DISPATCH"
+  ],
+  "notes": {
+    "DISPATCHED": "Durable before OS input. A crash or uncertainty here becomes OUTCOME_UNKNOWN, never a replay.",
+    "DENIED": "Safety/approval decision persisted before dispatch.",
+    "FAILED_BEFORE_DISPATCH": "Validation, stale observation/lease, preflight or policy failure before any OS input.",
+    "RESULT_RECORDED": "Post-observation recorded; duplicate execute returns the stored result without re-input."
+  }
+}

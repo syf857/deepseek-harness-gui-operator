@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:dsh:gui:run-profile:v0",
+  "title": "M5 RunProfile",
+  "description": "M5 immutable-in-time RunProfile. Includes M1-M4 fields plus M5 multimodal sensor/timing/privacy/native-route fields; additional M5 fields remain extensible.",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "schema_version": {
+      "const": "gui.run-profile/v0"
+    },
+    "preset": {
+      "type": "string"
+    },
+    "provider": {
+      "type": "string"
+    },
+    "model": {
+      "type": "string"
+    },
+    "autonomy_policy": {
+      "type": "string"
+    },
+    "decision": {
+      "enum": [
+        "single_vlm",
+        "multi_model_perception"
+      ]
+    },
+    "auditor": {
+      "enum": [
+        "offline_only",
+        "online_enforcing"
+      ]
+    },
+    "judge_access": {
+      "type": "string"
+    },
+    "rendering": {
+      "type": "string"
+    },
+    "action_fidelity": {
+      "type": "string"
+    },
+    "visual_purity": {
+      "type": "string"
+    },
+    "perception_profile": {
+      "type": "string"
+    },
+    "perception": {
+      "type": "object"
+    },
+    "sensors": {
+      "type": "array"
+    },
+    "model_view": {
+      "type": "object"
+    },
+    "transport_tap": {
+      "type": "object"
+    },
+    "dsh_version": {
+      "type": "string"
+    },
+    "package_version": {
+      "type": "string"
+    },
+    "prompt_version": {
+      "type": "string"
+    },
+    "target_id": {
+      "type": "string"
+    },
+    "display": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "schemas": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "context_policy": {
+      "type": "object"
+    },
+    "assistance_policy": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema_version",
+    "preset",
+    "provider",
+    "model",
+    "autonomy_policy",
+    "decision",
+    "auditor",
+    "judge_access"
+  ]
+}

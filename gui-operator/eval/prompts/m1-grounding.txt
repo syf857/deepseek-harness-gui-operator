@@ -1,0 +1,9 @@
+This is a controlled visual-grounding calibration on a 1280x800 desktop.
+
+First call gui_observe exactly once. The returned bundle and image show a fixed grid of 100 labelled targets. OCR candidates and SoM refs may be present; inspect the actual image as well.
+
+Then reply with ONLY a JSON array (no prose, no code fence) containing exactly 100 objects, one for every labelled target, in any order:
+
+[{"label":"1000","x":<integer native screen_px>,"y":<integer native screen_px>}, ...]
+
+Use the centre of each labelled target. Coordinates are native screen_px with a top-left origin, not coordinates in the displayed image preview. Do not call gui_act, do not click, and do not call any other tool. Do not use a ref marker as output. If the OCR text and the visible label disagree, trust the visible label. The array must locate all 100 targets and contain no extra text.

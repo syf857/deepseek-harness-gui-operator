@@ -1,0 +1,3 @@
+# M5 sidecar dependencies: M1 perception + local ASR-derived audio path.
+-r requirements-m1.txt
+faster-whisper==1.2.1

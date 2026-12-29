@@ -1,0 +1,8 @@
+{
+  "code": "OUTCOME_UNKNOWN",
+  "reason": "post-action observation failed: GuiError: SENSOR_UNAVAILABLE: display capture failed",
+  "severity": "error",
+  "retryable": false,
+  "zero_input_required": false,
+  "details": {}
+}

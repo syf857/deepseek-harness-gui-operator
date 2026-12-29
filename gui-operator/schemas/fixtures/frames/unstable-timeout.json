@@ -1,0 +1,10 @@
+{
+  "case": "changing-stream-timeout",
+  "config": {"stable_frames": 2, "stable_timeout_ms": 500, "stable_diff_threshold": 0.01},
+  "captures": [
+    {"capture_seq": 1, "changed_pixel_ratio": 1.0},
+    {"capture_seq": 2, "changed_pixel_ratio": 1.0},
+    {"capture_seq": 3, "changed_pixel_ratio": 1.0}
+  ],
+  "expected": {"stable": false, "timed_out": true, "control_hint": "UNSTABLE_FRAME", "os_input": 0}
+}

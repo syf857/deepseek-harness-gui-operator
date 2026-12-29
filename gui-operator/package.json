@@ -1,0 +1,65 @@
+{
+  "name": "dsh-plugin-gui-operator",
+  "version": "0.1.0-m5",
+  "type": "module",
+  "description": "GUI operator plugin for DeepSeek Harness: screenshot-based X11 control with provenance, safety, approvals, and local ASR.",
+  "exports": {
+    ".": "./dist/index.js",
+    "./preset": "./dist/preset.js",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "dist",
+    "sidecar",
+    "eval",
+    "tests",
+    "cordis.patch.yml",
+    "schemas",
+    "docs",
+    "README.md",
+    "icon.svg",
+    "locale",
+    "setup.sh",
+    "scripts"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test tests/host/*.test.mjs",
+    "test:sidecar": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .venv/bin/python -m pytest tests/sidecar -q",
+    "test:smoke": ".venv/bin/python tests/smoke/click_smoke.py"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.8.0"
+  },
+  "license": "MIT",
+  "author": "yifei",
+  "homepage": "https://github.com/syf857/deepseek-harness-gui-operator",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/syf857/deepseek-harness-gui-operator.git",
+    "directory": "gui-operator"
+  },
+  "bugs": {
+    "url": "https://github.com/syf857/deepseek-harness-gui-operator/issues"
+  },
+  "icon": "./icon.svg",
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "gui-automation",
+    "x11",
+    "computer-use",
+    "ocr",
+    "asr",
+    "multimodal"
+  ],
+  "engines": {
+    "dsh": ">=0.2.2-rc.2 <0.3.0"
+  }
+}

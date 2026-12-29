@@ -1,0 +1,4 @@
+# M0 sidecar runtime dependencies (Python 3.11+)
+mss==10.2.0
+python-xlib==0.33
+pillow==13.0.0

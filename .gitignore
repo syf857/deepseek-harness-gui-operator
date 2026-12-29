@@ -1,0 +1,29 @@
+# Python
+.venv/
+gui-operator/.venv/
+__pycache__/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+**/.pytest_cache/
+
+# Node
+node_modules/
+gui-operator/node_modules/
+
+# Local state and bulky evidence
+.gui-operator-state/
+gui-operator/.state/
+gui-operator/reports/raw/
+gui-operator/reports/**/raw/
+gui-operator/reports/**/state/
+gui-operator/reports/**/blobs/
+gui-operator/reports/**/chunks/
+gui-operator/reports/**/ledger.sqlite3
+**/*.sqlite3-wal
+**/*.sqlite3-shm
+
+# Editors / OS
+.DS_Store
+*.swp
+*.log

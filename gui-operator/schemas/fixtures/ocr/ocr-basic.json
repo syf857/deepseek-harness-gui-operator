@@ -1,0 +1,14 @@
+{
+  "raw_frame_id": "f00000001",
+  "space": "screen_px",
+  "model": "rapidocr_onnxruntime",
+  "model_version": "rapidocr_onnxruntime/1.4.4; onnxruntime/1.32.0",
+  "min_confidence": 0.6,
+  "max_items": 80,
+  "truncated": false,
+  "omitted_count": 0,
+  "items": [
+    {"ref": "e1", "bbox": [31, 47, 141, 76], "text": "START", "confidence": 0.995507, "space": "screen_px", "raw_frame_id": "f00000001"},
+    {"ref": "e2", "bbox": [32, 117, 179, 146], "text": "BUTTON", "confidence": 0.997555, "space": "screen_px", "raw_frame_id": "f00000001"}
+  ]
+}

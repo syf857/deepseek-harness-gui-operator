@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:dsh:gui:approval:v0",
+  "title": "M2 Approval binding",
+  "description": "Adapter-owned, action-bound one-time approval record. Host action hash, DSH Approval outcome, TTL, one-time token hash and human assistance event are correlated by approval_ref.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["approval_ref", "episode_id", "action_id", "action_hash", "decision", "outcome", "allowed_once"],
+  "properties": {
+    "approval_ref": {"type": "string", "pattern": "^apl_[a-f0-9]+$"},
+    "episode_id": {"type": "string"},
+    "action_id": {"type": "string"},
+    "action_hash": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
+    "session_id": {"type": ["string", "null"]},
+    "target_id": {"type": ["string", "null"]},
+    "tool_call_id": {"type": ["string", "null"]},
+    "decision": {"type": "string", "enum": ["allow", "deny"]},
+    "outcome": {"type": "string", "enum": ["allowed-once", "rejected", "cancelled", "unavailable"]},
+    "allowed_once": {"type": "boolean"},
+    "requested_at": {"type": ["number", "null"]},
+    "decided_at": {"type": ["number", "null"]},
+    "expires_at": {"type": ["number", "null"]},
+    "consumed_at": {"type": ["number", "null"]},
+    "token_hash": {"type": ["string", "null"], "pattern": "^sha256:[a-f0-9]{64}$"},
+    "payload": {"type": "object"}
+  }
+}

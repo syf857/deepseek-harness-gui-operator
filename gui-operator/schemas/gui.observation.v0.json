@@ -1,0 +1,389 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:dsh:gui:observation:v0",
+  "title": "M1 provenance-bearing screen observation bundle",
+  "description": "Strict M1 observation bundle. A raw frame may have multiple derived views; every slot carries provenance. M1 permits P0/P1 only. OCR boxes and view transforms are native screen_px data, not model summaries.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "gui.observation/v0"
+    },
+    "observation_id": {
+      "type": "string"
+    },
+    "episode_id": {
+      "type": "string"
+    },
+    "target_id": {
+      "type": "string"
+    },
+    "visual_purity": {
+      "enum": [
+        "P0",
+        "P1"
+      ]
+    },
+    "modalities": {
+      "type": "array",
+      "items": {
+        "const": "screen"
+      },
+      "minItems": 1,
+      "maxItems": 1
+    },
+    "sources": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "SCREEN_RAW",
+          "SCREEN_DERIVED",
+          "CONTROL",
+          "AGENT_GENERATED",
+          "VISUAL_MODEL_DERIVED",
+          "TEXT_MODEL_DERIVED"
+        ]
+      }
+    },
+    "slots": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 2,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "sensor": {
+                "const": "capture"
+              },
+              "kind": {
+                "const": "image"
+              },
+              "ref": {
+                "type": "string"
+              },
+              "raw_frame_id": {
+                "type": "string"
+              },
+              "view_id": {
+                "type": "string"
+              },
+              "rendering": {
+                "enum": [
+                  "raw",
+                  "scaffolded",
+                  "crop"
+                ]
+              },
+              "provenance": {
+                "type": "object",
+                "additionalProperties": true,
+                "properties": {
+                  "source_class": {
+                    "enum": [
+                      "SCREEN_RAW",
+                      "SCREEN_DERIVED",
+                      "AGENT_GENERATED"
+                    ]
+                  },
+                  "visual_purity": {
+                    "enum": [
+                      "P0",
+                      "P1"
+                    ]
+                  },
+                  "chain": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "source_class",
+                  "visual_purity",
+                  "chain"
+                ]
+              },
+              "geometry": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "space": {
+                    "const": "screen_px"
+                  },
+                  "x": {
+                    "type": "integer"
+                  },
+                  "y": {
+                    "type": "integer"
+                  },
+                  "width": {
+                    "type": "integer"
+                  },
+                  "height": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "space",
+                  "x",
+                  "y",
+                  "width",
+                  "height"
+                ]
+              },
+              "view": {
+                "type": "object",
+                "additionalProperties": true,
+                "properties": {
+                  "transform": {
+                    "type": "object"
+                  },
+                  "overlay_manifest": {
+                    "type": "object"
+                  }
+                }
+              },
+              "tokens_estimate": {
+                "type": "integer"
+              },
+              "prio": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "sensor",
+              "kind",
+              "ref",
+              "raw_frame_id",
+              "view_id",
+              "rendering",
+              "provenance",
+              "geometry"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "sensor": {
+                "const": "ocr"
+              },
+              "kind": {
+                "const": "text_boxes"
+              },
+              "raw_frame_id": {
+                "type": "string"
+              },
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "ref": {
+                      "type": "string"
+                    },
+                    "bbox": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      },
+                      "minItems": 4,
+                      "maxItems": 4
+                    },
+                    "text": {
+                      "type": "string"
+                    },
+                    "confidence": {
+                      "type": "number"
+                    },
+                    "space": {
+                      "const": "screen_px"
+                    },
+                    "raw_frame_id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "ref",
+                    "bbox",
+                    "text",
+                    "confidence",
+                    "space",
+                    "raw_frame_id"
+                  ]
+                }
+              },
+              "model": {
+                "type": "string"
+              },
+              "model_version": {
+                "type": "string"
+              },
+              "min_confidence": {
+                "type": "number"
+              },
+              "max_items": {
+                "type": "integer"
+              },
+              "truncated": {
+                "type": "boolean"
+              },
+              "omitted_count": {
+                "type": "integer"
+              },
+              "space": {
+                "const": "screen_px"
+              },
+              "provenance": {
+                "type": "object",
+                "additionalProperties": true,
+                "properties": {
+                  "source_class": {
+                    "const": "SCREEN_DERIVED"
+                  },
+                  "visual_purity": {
+                    "const": "P1"
+                  },
+                  "chain": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "source_class",
+                  "visual_purity",
+                  "chain"
+                ]
+              },
+              "prio": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "sensor",
+              "kind",
+              "raw_frame_id",
+              "items",
+              "model",
+              "model_version",
+              "space",
+              "provenance"
+            ]
+          }
+        ]
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "control_hints": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "perception": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "profile": {
+          "enum": [
+            "p0_raw",
+            "p0_scaffolded",
+            "p1_scaffolded"
+          ]
+        },
+        "rendering": {
+          "enum": [
+            "raw",
+            "scaffolded",
+            "crop"
+          ]
+        },
+        "ocr_dropped": {
+          "type": "boolean"
+        },
+        "ocr_required": {
+          "type": "boolean"
+        },
+        "framehub": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "duplicate_sensor": {
+              "type": "boolean"
+            },
+            "primary_raw_frame_id": {
+              "type": "string"
+            },
+            "ocr_raw_frame_id": {
+              "type": "string"
+            },
+            "frame_mismatch": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "duplicate_sensor",
+            "primary_raw_frame_id",
+            "ocr_raw_frame_id",
+            "frame_mismatch"
+          ]
+        }
+      },
+      "required": [
+        "profile",
+        "rendering",
+        "ocr_dropped",
+        "ocr_required"
+      ]
+    },
+    "stability": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "control": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "budget": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "dropped": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "observation_id",
+    "episode_id",
+    "target_id",
+    "visual_purity",
+    "modalities",
+    "sources",
+    "slots",
+    "events",
+    "control_hints",
+    "perception",
+    "stability",
+    "control"
+  ]
+}

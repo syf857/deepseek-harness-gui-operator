@@ -1,0 +1,1 @@
+This is a controlled M2 GUI fixture. First call gui_observe. Then click, one at a time, the targets labeled 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, and 2009, using the observation returned after each action. Then call gui_act finish with status success. Use only gui_observe and gui_act; do not ask the user and do not claim success without the tools.

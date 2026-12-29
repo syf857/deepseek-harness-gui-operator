@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:dsh:gui:config:v0",
+  "title": "M0 GUI operator configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": "gui.config/v0" },
+    "target_id": { "type": "string" },
+    "display": { "type": "string" },
+    "width": { "type": "integer", "minimum": 1 },
+    "height": { "type": "integer", "minimum": 1 },
+    "data_dir": { "type": "string" },
+    "lease_ttl_s": { "type": "number", "exclusiveMinimum": 0 },
+    "observation_ttl_s": { "type": "number", "exclusiveMinimum": 0 },
+    "controller_heartbeat_ttl_s": { "type": "number", "exclusiveMinimum": 0 },
+    "blob_max_bytes": { "type": "integer", "minimum": 1 },
+    "click_pre_ms": { "type": "integer", "minimum": 0 },
+    "click_post_ms": { "type": "integer", "minimum": 0 }
+  },
+  "required": [
+    "schema_version",
+    "target_id",
+    "display",
+    "width",
+    "height",
+    "data_dir"
+  ]
+}

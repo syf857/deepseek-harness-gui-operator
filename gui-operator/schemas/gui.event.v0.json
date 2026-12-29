@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:dsh:gui:event:v0",
+  "title": "M3 EventBus v0 event envelope",
+  "description": "Structured event envelope only. Source classes are allowlisted; OS_METADATA is rejected in the strict graphic profile. Sequence is monotonic per session. Safety and human events are protected and are never coalesced or dropped: a full queue pauses the session instead. Delivery is at-least-once and consumers acknowledge a replay cursor idempotently.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "gui.event/v0"
+    },
+    "event_id": {
+      "type": "string"
+    },
+    "session_id": {
+      "type": "string"
+    },
+    "episode_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "kind": {
+      "type": "string",
+      "minLength": 1
+    },
+    "priority": {
+      "enum": [
+        "safety",
+        "human",
+        "ui",
+        "io",
+        "telemetry",
+        "high",
+        "normal",
+        "low"
+      ]
+    },
+    "source_class": {
+      "enum": [
+        "AGENT_GENERATED",
+        "AUDIO_DERIVED",
+        "AUDIO_RAW",
+        "CONTROL",
+        "HUMAN",
+        "SAFETY",
+        "SCREEN_DERIVED",
+        "SCREEN_RAW"
+      ]
+    },
+    "causation_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "correlation_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "coalesce_key": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "protected": {
+      "type": "boolean"
+    },
+    "payload": {
+      "type": "object"
+    },
+    "created_at": {
+      "type": "number"
+    },
+    "target_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "payload_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "cancelled": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "schema_version",
+    "event_id",
+    "session_id",
+    "sequence",
+    "kind",
+    "priority",
+    "source_class",
+    "protected",
+    "payload",
+    "created_at",
+    "target_id",
+    "episode_id",
+    "payload_ref",
+    "cancelled"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "case": "capture-sequence-does-not-advance",
+  "config": {"stable_frames": 1, "stable_timeout_ms": 100, "stable_diff_threshold": 0.01},
+  "captures": [
+    {"capture_seq": 1, "raw_hash": "sha256:same", "pixels": "identical"},
+    {"capture_seq": 1, "raw_hash": "sha256:same", "pixels": "identical"}
+  ],
+  "expected": {"second_result_error": "STALE_FRAME", "os_input": 0}
+}

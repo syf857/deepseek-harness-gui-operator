@@ -1,0 +1,3 @@
+- insert:
+    - id: m2-sim
+      name: '@local/m2-sim'

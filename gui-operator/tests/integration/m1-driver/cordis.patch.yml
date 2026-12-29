@@ -1,0 +1,3 @@
+- insert:
+    - id: m1-driver
+      name: '@local/m1-driver'

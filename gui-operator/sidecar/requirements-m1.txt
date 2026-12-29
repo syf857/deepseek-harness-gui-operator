@@ -1,0 +1,7 @@
+# M1 sidecar perception runtime dependencies.
+-r requirements-m0.txt
+# RapidOCR CPU backend and its pinned runtime stack used by the M1 evidence.
+rapidocr-onnxruntime==1.4.4
+onnxruntime==1.32.0
+numpy==2.5.5
+opencv-python==5.1.0.95

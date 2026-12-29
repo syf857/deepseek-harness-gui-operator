@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "GUI operator",
+    "description": "Screenshot-based X11 control for DeepSeek Harness with provenance, safety, approvals, and local ASR.",
+    "detail": "docs/MARKET.md"
+  }
+}

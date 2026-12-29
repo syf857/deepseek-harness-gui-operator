@@ -1,0 +1,67 @@
+# GUI operator
+
+Screenshot-based X11 control for DeepSeek Harness. The bundle gives an agent `gui_observe` and `gui_act` tools, runs a Python sidecar for screen capture and input, and keeps a durable audit trail for every observation, action, approval, and takeover.
+
+## What you get
+
+- Immutable RawFrame capture with screen-pixel coordinates.
+- OCR, grid, previous-action, and SoM scaffolding.
+- XTest actions: `move`, `click`, `drag`, `scroll`, `type`, `paste`, `key`.
+- Host tools: `wait`, `note`, `zoom`, `ask_user`, `finish`.
+- Safety policy, hash-bound approval, physical-input takeover, independent emergency stop.
+- Current-bundle token budgets and per-task step caps.
+- M5 ordered screen frames and local ASR-derived text.
+- Fork/replay and an audit ledger.
+
+## Requirements
+
+- DeepSeek Harness `0.2.2-rc.2` or compatible `0.2.x`.
+- Linux + X11, Node 24, Python 3.12.
+- An image-capable DSH model route.
+- An **isolated** X11 display; do not target your live desktop.
+
+## Install
+
+From a checkout:
+
+```bash
+git clone https://github.com/syf857/deepseek-harness-gui-operator.git
+cd deepseek-harness-gui-operator/gui-operator
+./setup.sh
+dsh --profile graphic --from-default-profile web --dump-config >/dev/null
+dsh plugin --profile graphic add "$PWD"
+```
+
+Or add the custom index in DSH:
+
+```text
+https://raw.githubusercontent.com/syf857/deepseek-harness-gui-operator/main/market/index.json
+```
+
+Then enable **Plugins → Experimental plugins → Custom plugin indexes**, open **Discover**, and install **GUI operator**. The Python environment is not created by the marketplace install; run `./setup.sh` in a checkout or the installed package and set `GUI_OPERATOR_SIDECAR_PYTHON` if it is not at `<package>/.venv/bin/python`.
+
+## Configuration
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `GUI_OPERATOR_DISPLAY` | `DISPLAY` | X display to control |
+| `GUI_OPERATOR_WIDTH` / `HEIGHT` | `1280` / `800` | Target screen geometry |
+| `GUI_OPERATOR_PERCEPTION_PROFILE` | `p1_scaffolded` | `p1_scaffolded`, `p0_raw`, `p0_scaffolded` |
+| `GUI_OPERATOR_SIDECAR_PYTHON` | `<package>/.venv/bin/python` | Sidecar Python |
+| `GUI_OPERATOR_M5_ENABLED` | `0` | M5 media parameters |
+| `GUI_OPERATOR_AUDIO_ENABLED` / `MICROPHONE_ENABLED` | `0` | Audio input (explicit permission) |
+| `GUI_OPERATOR_HUMAN_INPUT_MONITOR` | `1` | Physical-input takeover |
+
+The full engineering reference is in `README.md` in this package.
+
+## Scope
+
+Not included in this release: P2 independent grounding, `cdp_input`, native audio/video model content, and human-only acceptance. These are documented limitations, not passed capabilities.
+
+## Safety
+
+Use an isolated display. Provider credentials are not passed to the sidecar. Raw audio is a sensitive blob and is not model-exposed. OCR and ASR text are untrusted environment content. Keep the DSH profile and its data directory private.
+
+## License
+
+MIT.

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "图形操作插件",
+    "description": "为 DeepSeek Harness 提供基于截图的 X11 控制，包含来源校验、安全审批与本地 ASR。",
+    "detail": "docs/MARKET.zh.md"
+  }
+}

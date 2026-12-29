@@ -32,13 +32,14 @@ dsh --profile graphic --from-default-profile web --dump-config >/dev/null
 dsh plugin --profile graphic add "$PWD"
 ```
 
-或使用 DSH 自定义插件索引：
+DSH 主流插件市场是 `dshmarket` 插件，目录来自 curated 的 `awesome-dsh-plugin`
+registry。本插件已按该 registry 准备收录。条目生效后：
 
-```text
-https://raw.githubusercontent.com/syf857/deepseek-harness-gui-operator/main/market/index.json
+```bash
+dsh plugin --profile web add dshmarket   # 如尚未安装
 ```
 
-打开 **Plugins → Experimental plugins → Custom plugin indexes** 启用自定义索引，然后在 **Discover** 中安装 **图形操作插件**。市场安装不会自动创建 Python 环境；请在源码目录或安装后的包目录运行 `./setup.sh`，必要时设置 `GUI_OPERATOR_SIDECAR_PYTHON`。
+打开 **Plugins → Plugin Market**，搜索 **图形操作插件** 并安装。条目生效前请使用上面的源码安装。市场安装不会自动创建 Python 环境；请在源码目录或安装后的包目录运行 `./setup.sh`，必要时设置 `GUI_OPERATOR_SIDECAR_PYTHON`。
 
 ## 配置
 

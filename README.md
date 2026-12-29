@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/icon.png" width="96" alt="GUI operator icon"></p>
+
 # DeepSeek Harness GUI Operator
 
 **Give DeepSeek Harness eyes and hands on a Linux X11 desktop — with provenance, safety, approvals, budgets, and local ASR.**
@@ -71,17 +73,24 @@ GUI_OPERATOR_DISPLAY=:99 dsh --profile graphic --port 3099 --no-open
 
 Open `http://127.0.0.1:3099` and use the **Graphic operator (M5)** preset.
 
-### From the DSH plugin market
+### From the DSH Plugin Market (dshmarket)
 
-The custom-index bundle must be enabled: **Plugins → Experimental plugins → Custom plugin indexes**. Add this index URL:
+The mainstream DSH plugin market is the `dshmarket` plugin, which reads the curated
+[`awesome-dsh-plugin`](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin)
+registry. This plugin is prepared for that registry; once its catalog entry is live:
 
-```text
-https://raw.githubusercontent.com/syf857/deepseek-harness-gui-operator/main/market/index.json
+```bash
+dsh plugin --profile web add dshmarket        # if the market plugin is not installed
 ```
 
-Then install **GUI operator** from **Discover**.
+Open **Plugins → Plugin Market**, search for **GUI operator**, and install it.
+The same market can be installed in any other profile with
+`dsh plugin --profile <profile> add dshmarket`.
 
-> The marketplace install provides the Host bundle. The Python Sidecar environment is not created automatically. Run `./setup.sh` once in a checkout (or in the installed package directory) and point `GUI_OPERATOR_SIDECAR_PYTHON` at that interpreter if needed.
+Until the catalog entry is live, use the source install above. The marketplace
+install provides the Host bundle; the Python Sidecar environment is not created
+automatically. Run `./setup.sh` once in a checkout (or in the installed package
+directory) and point `GUI_OPERATOR_SIDECAR_PYTHON` at that interpreter if needed.
 
 ## Usage
 
@@ -143,15 +152,15 @@ The following are **not** part of this release and must not be read as passed:
 - **Native audio/video content blocks.** DSH model content currently supports text and images; the delivered M5 path is ASR text plus ordered screen frames.
 - **Human-only acceptance.** Human reference baselines, real human approval/takeover, and physical-input acceptance remain outstanding.
 - **Platform scope.** Linux X11 only; Wayland, HiDPI multi-monitor matrices, and arbitrary OS versions are not validated.
-- **No official DSH market.** DSH supports user-configured custom plugin indexes; this repository publishes one.
+- **Market listing status.** The mainstream community market is the `dshmarket` plugin, fed by the curated `awesome-dsh-plugin` registry. This repository is prepared for that listing; until the entry is live, install from source.
 
 ## Repository layout
 
 ```text
 .
 ├── gui-operator/          # The DSH bundle: Host dist, Python sidecar, schemas, tests, docs
-├── market/                # Custom plugin-index JSON and icon
-├── scripts/               # Repository maintenance and market-index generation
+├── assets/                # Market card icon
+├── scripts/               # Repository maintenance (owner metadata)
 ├── README.md              # English user guide
 ├── README.zh-CN.md        # Chinese user guide
 ├── LICENSE

@@ -32,13 +32,19 @@ dsh --profile graphic --from-default-profile web --dump-config >/dev/null
 dsh plugin --profile graphic add "$PWD"
 ```
 
-Or add the custom index in DSH:
+The mainstream DSH plugin market is the `dshmarket` plugin, which reads the curated
+`awesome-dsh-plugin` registry. This plugin is prepared for that registry. Once its
+catalog entry is live:
 
-```text
-https://raw.githubusercontent.com/syf857/deepseek-harness-gui-operator/main/market/index.json
+```bash
+dsh plugin --profile web add dshmarket   # if not already installed
 ```
 
-Then enable **Plugins → Experimental plugins → Custom plugin indexes**, open **Discover**, and install **GUI operator**. The Python environment is not created by the marketplace install; run `./setup.sh` in a checkout or the installed package and set `GUI_OPERATOR_SIDECAR_PYTHON` if it is not at `<package>/.venv/bin/python`.
+Then open **Plugins → Plugin Market**, search for **GUI operator**, and install it.
+Until the catalog entry is live, use the checkout install above. The Python environment
+is not created by the marketplace install; run `./setup.sh` in a checkout or the
+installed package and set `GUI_OPERATOR_SIDECAR_PYTHON` if it is not at
+`<package>/.venv/bin/python`.
 
 ## Configuration
 

@@ -1,3 +1,0 @@
-# Source list for the official @deepseek-ai/dsh-plugin-market-generator.
-# The repository URL is configured by scripts/configure-owner.mjs.
-https://github.com/syf857/deepseek-harness-gui-operator

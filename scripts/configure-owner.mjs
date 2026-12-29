@@ -26,8 +26,6 @@ const targets = [
   'gui-operator/README.md',
   'gui-operator/docs/MARKET.md',
   'gui-operator/docs/MARKET.zh.md',
-  'market/README.md',
-  'market/plugins.txt',
 ]
 for (const rel of targets) {
   const file = path.join(root, rel)
@@ -44,4 +42,4 @@ pkg.repository = { type: 'git', url: `https://github.com/${owner}/${repo}.git`, 
 pkg.bugs = { url: `https://github.com/${owner}/${repo}/issues` }
 writeFileSync(pkgFile, JSON.stringify(pkg, null, 2) + '\n')
 console.log(`Configured owner=${owner} repo=${repo}`)
-console.log('Next: review the diff, then run: node scripts/make-market-index.mjs')
+console.log('Next: review the diff and commit the metadata changes.')

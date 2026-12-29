@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/icon.png" width="96" alt="GUI operator icon"></p>
+
 # DeepSeek Harness 图形操作插件（M5）
 
 [English](README.md) | 中文
@@ -71,15 +73,21 @@ GUI_OPERATOR_DISPLAY=:99 dsh --profile graphic --port 3099 --no-open
 
 然后在 `http://127.0.0.1:3099` 使用 Graphic operator preset。默认工作目录会被限制在 profile 的 workspace 内。
 
-### 从 DSH 插件市场安装
+### 从 DSH 插件市场（dshmarket）安装
 
-DSH 当前没有官方统一索引，使用 **Plugins → Experimental plugins → Custom plugin indexes** 添加自定义索引：
+DSH 主流插件市场是 `dshmarket` 插件，其目录来自 curated 的
+[`awesome-dsh-plugin`](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin)
+registry。本插件已按该 registry 准备收录；条目生效后：
 
-```text
-https://raw.githubusercontent.com/syf857/deepseek-harness-gui-operator/main/market/index.json
+```bash
+dsh plugin --profile web add dshmarket        # 如尚未安装市场插件
 ```
 
-在 **Discover** 中安装 **图形操作插件**。市场安装只提供 Host 插件；Python Sidecar 环境不会自动创建，请在源码或安装后的包目录运行 `./setup.sh`，必要时设置 `GUI_OPERATOR_SIDECAR_PYTHON`。
+打开 **Plugins → Plugin Market**，搜索 **图形操作插件** 并安装。
+其他 profile 也可以用 `dsh plugin --profile <profile> add dshmarket` 安装市场。
+在收录生效前请使用上面的源码安装。市场安装只提供 Host 插件；Python Sidecar
+环境不会自动创建，请在源码或安装后的包目录运行 `./setup.sh`，必要时设置
+`GUI_OPERATOR_SIDECAR_PYTHON`。
 
 ## 3. 使用
 
@@ -137,10 +145,10 @@ PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .venv/bin/python -m pytest tests/sidecar -q   #
 ## 6. 仓库结构
 
 - `gui-operator/`：插件本体（Host `dist/`、Sidecar、schema、测试、脚本、门禁文档、locale/icon）
-- `market/`：DSH 自定义插件索引（`index.json`）与图标
+- `assets/`：插件市场卡片图标
 - `README.md` / `README.zh-CN.md`：英文 / 中文使用说明
 - `LICENSE`、`.gitignore`：许可与忽略规则
-- `scripts/`：仓库配置与市场索引生成脚本
+- `scripts/`：仓库维护脚本（owner 元数据）
 - 公开仓库不提交体积巨大的 `raw/`、`state/`、`blobs/` 证据；完整开发证据保留在内部工作区
 
 ## 7. 许可与来源

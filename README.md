@@ -109,6 +109,8 @@ directory) and point `GUI_OPERATOR_SIDECAR_PYTHON` at that interpreter if needed
 | `GUI_OPERATOR_PERCEPTION_PROFILE` | `p1_scaffolded` | `p1_scaffolded`, `p0_raw`, or `p0_scaffolded` |
 | `GUI_OPERATOR_SIDECAR_PYTHON` | `<package>/.venv/bin/python` | Python interpreter for the sidecar |
 | `GUI_OPERATOR_BUNDLE_ALLOWANCE` | `6000` | Current-bundle token allowance |
+| `GUI_OPERATOR_BUNDLE_IMAGE_CAP` | `2000` | Main-image token cap (raise for large displays) |
+| `GUI_OPERATOR_BUNDLE_TOTAL_CAP` | `3000` | Total bundle cap (raise for large displays) |
 | `GUI_OPERATOR_M5_ENABLED` | `0` | Enables M5 media tool parameters |
 | `GUI_OPERATOR_AUDIO_ENABLED` / `MICROPHONE_ENABLED` | `0` | Audio input switches (explicit permission required) |
 | `GUI_OPERATOR_ASR_ENGINE` / `ASR_MODEL` | `auto` / `base.en` | ASR backend/model |
@@ -135,6 +137,18 @@ run:
   model and OCR/ASR text.
 - Use `GUI_OPERATOR_DISPLAY=:1` and set `GUI_OPERATOR_WIDTH`/`GUI_OPERATOR_HEIGHT` to the
   display dimensions (for example `2560`/`1600`).
+- The default caps target 1280x800. At 2560x1600 the main image estimate is about 5462
+  tokens and the default image/total caps (2000/3000) reject it with `BUDGET_EXCEEDED`.
+  For a 2560x1600 live desktop set at least:
+
+  ```bash
+  GUI_OPERATOR_BUNDLE_ALLOWANCE=10000
+  GUI_OPERATOR_BUNDLE_IMAGE_CAP=6000
+  GUI_OPERATOR_BUNDLE_TOTAL_CAP=8000
+  ```
+
+  This is the same limit recorded by the M3 p1_resolution run; adjust for your model
+  context window and raise further if the provider's image pricing reports more tokens.
 - The physical-input monitor sees any mouse/keyboard input on that display. If the DSH
   Web UI is on the same display, typing or clicking it counts as human input and switches
   the target to `HUMAN_ACTIVE`. For a real-desktop run, either:

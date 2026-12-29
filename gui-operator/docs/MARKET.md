@@ -60,6 +60,8 @@ installed package and set `GUI_OPERATOR_SIDECAR_PYTHON` if it is not at
 
 The full engineering reference is in `README.md` in this package.
 
+Large-display note: the default bundle caps target 1280x800. For a 2560x1600 desktop, raise `GUI_OPERATOR_BUNDLE_ALLOWANCE` to 10000, `GUI_OPERATOR_BUNDLE_IMAGE_CAP` to 6000 and `GUI_OPERATOR_BUNDLE_TOTAL_CAP` to 8000; otherwise the main image is rejected with `BUDGET_EXCEEDED`.
+
 ## Scope
 
 Not included in this release: P2 independent grounding, `cdp_input`, native audio/video model content, and human-only acceptance. These are documented limitations, not passed capabilities.

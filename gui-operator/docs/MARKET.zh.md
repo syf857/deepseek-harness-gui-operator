@@ -55,6 +55,8 @@ dsh plugin --profile web add dshmarket   # 如尚未安装
 
 完整工程说明见包内 `README.md`。
 
+大屏提示：默认 bundle caps 针对 1280x800。2560x1600 桌面请把 `GUI_OPERATOR_BUNDLE_ALLOWANCE` 调到 10000、`GUI_OPERATOR_BUNDLE_IMAGE_CAP` 调到 6000、`GUI_OPERATOR_BUNDLE_TOTAL_CAP` 调到 8000；否则主图会以 `BUDGET_EXCEEDED` 被拒绝。
+
 ## 交付范围
 
 本次不包含：P2 独立 grounding、`cdp_input`、原生音频/视频模型内容块，以及需要真人完成的验收。这些是已记录的边界，不声称通过。

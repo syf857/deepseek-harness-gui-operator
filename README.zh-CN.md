@@ -106,6 +106,8 @@ dsh plugin --profile web add dshmarket        # 如尚未安装市场插件
 | `GUI_OPERATOR_PERCEPTION_PROFILE` | `p1_scaffolded`（默认）、`p0_raw`、`p0_scaffolded` |
 | `GUI_OPERATOR_SIDECAR_PYTHON` | Sidecar Python 解释器路径 |
 | `GUI_OPERATOR_BUNDLE_ALLOWANCE` | 当前观察 bundle 的 token 预算（默认 6000） |
+| `GUI_OPERATOR_BUNDLE_IMAGE_CAP` | 主图 token 上限（大屏需要调高；默认 2000） |
+| `GUI_OPERATOR_BUNDLE_TOTAL_CAP` | bundle 总上限（大屏需要调高；默认 3000） |
 | `GUI_OPERATOR_M5_ENABLED` | 开启 M5 多模态工具参数 |
 | `GUI_OPERATOR_AUDIO_ENABLED` / `MICROPHONE_ENABLED` | 音视频输入开关（默认关闭；需单独权限） |
 | `GUI_OPERATOR_ASR_ENGINE` / `ASR_MODEL` | ASR 后端与模型（如 `faster-whisper` / `base.en`） |
@@ -119,6 +121,15 @@ dsh plugin --profile web add dshmarket        # 如尚未安装市场插件
 
 - 关闭敏感窗口和通知；屏幕上的所有内容都可能进入图像模型或 OCR/ASR 文本。
 - 使用 `GUI_OPERATOR_DISPLAY=:1`，并把 `GUI_OPERATOR_WIDTH/HEIGHT` 设置为实际分辨率（例如 `2560/1600`）。
+- 默认预算针对 1280x800。2560x1600 的主图估算约 5462 tokens，默认 image/total cap（2000/3000）会直接触发 `BUDGET_EXCEEDED`。真实 2560x1600 桌面至少设置：
+
+  ```bash
+  GUI_OPERATOR_BUNDLE_ALLOWANCE=10000
+  GUI_OPERATOR_BUNDLE_IMAGE_CAP=6000
+  GUI_OPERATOR_BUNDLE_TOTAL_CAP=8000
+  ```
+
+  这正是 M3 p1_resolution 记录过的预算限制；请根据模型上下文窗口调整，如果 provider 图片定价返回更多 token，再继续调高。
 - 物理输入监控会捕获该 display 上的鼠标键盘输入。如果 DSH Web UI 也在同一个 display 上，输入或点击 UI 会被视为真人输入并切到 `HUMAN_ACTIVE`。真实桌面测试请二选一：
   - 在另一台设备上打开 DSH UI（例如 `ssh -L 3099:127.0.0.1:3099 user@host`，在另一台设备打开 `http://127.0.0.1:3099`），保留物理输入监控；或
   - 同屏测试时启动 `GUI_OPERATOR_HUMAN_INPUT_MONITOR=0`，接受物理输入接管被关闭。

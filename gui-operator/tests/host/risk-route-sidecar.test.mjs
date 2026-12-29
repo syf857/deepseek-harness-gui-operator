@@ -114,7 +114,9 @@ test('high-risk host action is denied before act.execute and sends no input', as
 
 test('sidecar child does not inherit provider credentials from host environment', async () => {
   const previous = process.env.DEEPSEEK_API_KEY
+  const previousMonitor = process.env.GUI_OPERATOR_HUMAN_INPUT_MONITOR
   process.env.DEEPSEEK_API_KEY = 'test-provider-secret-must-not-pass'
+  process.env.GUI_OPERATOR_HUMAN_INPUT_MONITOR = '0'
   const dataDir = mkdtempSync(path.join(os.tmpdir(), 'gui-host-env-'))
   const script = `
     const readline = require('node:readline');
@@ -139,10 +141,13 @@ test('sidecar child does not inherit provider credentials from host environment'
     assert.equal(result.env.DEEPSEEK_API_KEY, undefined)
     assert.equal(result.env.GUI_OPERATOR_TOKEN !== undefined, true)
     assert.equal(result.env.GUI_OPERATOR_DISPLAY, ':99')
+    assert.equal(result.env.GUI_OPERATOR_HUMAN_INPUT_MONITOR, '0')
   } finally {
     await client.close()
     if (previous === undefined) delete process.env.DEEPSEEK_API_KEY
     else process.env.DEEPSEEK_API_KEY = previous
+    if (previousMonitor === undefined) delete process.env.GUI_OPERATOR_HUMAN_INPUT_MONITOR
+    else process.env.GUI_OPERATOR_HUMAN_INPUT_MONITOR = previousMonitor
   }
 })
 

@@ -38,7 +38,7 @@ Host 只暴露两个面向 Agent 的工具：
 ### 从源码（当前推荐）
 
 ```bash
-git clone https://github.com/syf857/deepseek-harness-gui-operator.git
+git clone https://github.com/OWNER/deepseek-harness-gui-operator.git
 cd deepseek-harness-gui-operator/gui-operator
 ./setup.sh
 ```
@@ -64,7 +64,7 @@ dsh --profile graphic --from-default-profile web --dump-config >/dev/null
 dsh plugin --profile graphic add "$PWD"
 ```
 
-启动隔离实例（示例用 Xephyr `:99`；不要把真实桌面 `:1` 作为目标）：
+启动隔离实例（示例用 Xephyr `:99`；真实桌面 `:1` 也可作为目标，但请先阅读“真实桌面测试”）：
 
 ```bash
 DISPLAY=:1 Xephyr :99 -screen 1280x800 -ac -nolisten tcp -noreset -br &
@@ -113,6 +113,24 @@ dsh plugin --profile web add dshmarket        # 如尚未安装市场插件
 
 更完整的变量与配置说明见 [gui-operator/README.md](gui-operator/README.md)。
 
+### 真实桌面测试
+
+插件可以指向真实 X11 display，但风险更高：会捕获整屏并向该 display 发送真实鼠标/键盘事件。运行前：
+
+- 关闭敏感窗口和通知；屏幕上的所有内容都可能进入图像模型或 OCR/ASR 文本。
+- 使用 `GUI_OPERATOR_DISPLAY=:1`，并把 `GUI_OPERATOR_WIDTH/HEIGHT` 设置为实际分辨率（例如 `2560/1600`）。
+- 物理输入监控会捕获该 display 上的鼠标键盘输入。如果 DSH Web UI 也在同一个 display 上，输入或点击 UI 会被视为真人输入并切到 `HUMAN_ACTIVE`。真实桌面测试请二选一：
+  - 在另一台设备上打开 DSH UI（例如 `ssh -L 3099:127.0.0.1:3099 user@host`，在另一台设备打开 `http://127.0.0.1:3099`），保留物理输入监控；或
+  - 同屏测试时启动 `GUI_OPERATOR_HUMAN_INPUT_MONITOR=0`，接受物理输入接管被关闭。
+- Agent 可以点击目标 display 上可见的 DSH UI 或终端；不要把你在意的控制界面留在被测 display 上。
+- 独立紧急停止（不经过 Agent 工具链）：
+
+```bash
+python3 scripts/m2_emergency_stop.py --data-dir /path/to/gui-operator/.state
+```
+
+无人值守仍强烈建议使用专用 X11 display。
+
 ## 4. 测试
 
 ```bash
@@ -123,7 +141,7 @@ PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .venv/bin/python -m pytest tests/sidecar -q   #
 
 安全边界：
 
-- **不要**把用户正在使用的真实桌面作为目标；始终使用隔离 display。
+- 优先使用专用/隔离 X11 display；真实桌面是支持但风险更高的方式，见“真实桌面测试”。
 - 原始音频是敏感 blob，不应进入普通报告；模型只看到 ASR 文本（不可信环境数据）。
 - 物理输入监测为 XInput2 非 XTest 路径；XTEST 自动化与真实物理输入是两条路径。
 

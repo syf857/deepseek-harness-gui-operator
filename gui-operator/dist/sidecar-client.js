@@ -46,6 +46,7 @@ export class SidecarClient {
             ...(process.env.GUI_OPERATOR_SCAFFOLD_PREV_ACTION === undefined ? {} : { GUI_OPERATOR_SCAFFOLD_PREV_ACTION: process.env.GUI_OPERATOR_SCAFFOLD_PREV_ACTION }),
             ...(process.env.GUI_OPERATOR_SCAFFOLD_SOM_BOXES === undefined ? {} : { GUI_OPERATOR_SCAFFOLD_SOM_BOXES: process.env.GUI_OPERATOR_SCAFFOLD_SOM_BOXES }),
             ...(process.env.GUI_OPERATOR_FRAMEHUB_DUPLICATE === undefined ? {} : { GUI_OPERATOR_FRAMEHUB_DUPLICATE: process.env.GUI_OPERATOR_FRAMEHUB_DUPLICATE }),
+            ...(process.env.GUI_OPERATOR_HUMAN_INPUT_MONITOR === undefined ? {} : { GUI_OPERATOR_HUMAN_INPUT_MONITOR: process.env.GUI_OPERATOR_HUMAN_INPUT_MONITOR }),
             GUI_OPERATOR_OCR_MAX_ITEMS: String(this.config.ocrMaxItems),
             GUI_OPERATOR_OCR_MIN_CONFIDENCE: String(this.config.ocrMinConfidence),
             GUI_OPERATOR_STABLE_FRAMES: String(this.config.stableFrames),

@@ -101,7 +101,7 @@ gui-operator/
 - Python 3.12 with the M1 sidecar dependencies. The package default Python is
   `<package>/.venv/bin/python`; set `GUI_OPERATOR_SIDECAR_PYTHON` to use another
   environment.
-- An isolated X11 display that is **not** the user's live desktop.
+- An X11 display; a dedicated/isolated display is strongly recommended. A live desktop can be targeted with extra care (see the root user guide).
 - An image-capable model route. The recorded M1 route is
   `deepseek-official/deepseek-flash` (`inputModalities: ["text", "image"]`).
 - RapidOCR ONNX runtime (CPU): the recorded stack is

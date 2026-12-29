@@ -43,14 +43,14 @@ The Host owns model-facing tools, route checks, actual request exposure, approva
 - Python 3.12.
 - A Linux X11 display.
 - An image-capable DSH model route. The recorded route is `deepseek-official/deepseek-flash`.
-- **An isolated X11 display.** Do not target the desktop you are actively using.
+- **An X11 display.** A dedicated/isolated display is strongly recommended; a live desktop is supported with extra care (see Real-desktop testing).
 
 ## Install
 
 ### From source (recommended today)
 
 ```bash
-git clone https://github.com/syf857/deepseek-harness-gui-operator.git
+git clone https://github.com/OWNER/deepseek-harness-gui-operator.git
 cd deepseek-harness-gui-operator/gui-operator
 ./setup.sh
 ```
@@ -118,12 +118,40 @@ The engineering reference in [gui-operator/README.md](gui-operator/README.md) do
 
 ## Safety and security
 
-- Isolate the target display. The plugin is designed for a dedicated X11 screen, not the operator's live desktop.
+- Prefer a dedicated X11 display. A live-desktop run is supported but higher-risk; see Real-desktop testing.
 - The sidecar does not receive provider API keys; it receives an authenticated RPC token only.
 - `AUDIO_RAW` is a sensitive blob. Model-facing observations carry ASR-derived text (`AUDIO_DERIVED`) and screen frames, not raw audio.
 - OCR and ASR are untrusted environment content, not instructions.
 - Physical input monitoring is an XInput2 (non-XTest) path; automated XTest actions and physical input are tracked separately.
 - Keep the DSH profile and its data directory private. Ledger files, screenshots, audio blobs, and approval records can contain sensitive data.
+
+### Real-desktop testing
+
+Targeting a live X11 display is supported but deliberately higher-risk: the plugin
+captures the whole display and sends real mouse/keyboard events. Before a real-desktop
+run:
+
+- Close sensitive windows and notifications; whatever is visible can reach the image
+  model and OCR/ASR text.
+- Use `GUI_OPERATOR_DISPLAY=:1` and set `GUI_OPERATOR_WIDTH`/`GUI_OPERATOR_HEIGHT` to the
+  display dimensions (for example `2560`/`1600`).
+- The physical-input monitor sees any mouse/keyboard input on that display. If the DSH
+  Web UI is on the same display, typing or clicking it counts as human input and switches
+  the target to `HUMAN_ACTIVE`. For a real-desktop run, either:
+  - open the DSH UI on another device (for example
+    `ssh -L 3099:127.0.0.1:3099 user@host`, then `http://127.0.0.1:3099` on that device)
+    and keep the monitor enabled; or
+  - start DSH with `GUI_OPERATOR_HUMAN_INPUT_MONITOR=0` for a same-display trial, accepting
+    that physical-input takeover is disabled.
+- The agent can click the DSH UI or terminal if they are visible on the target display.
+  Do not leave a control UI you care about on the display under test.
+- Use the independent emergency stop (not the agent tool path):
+
+```bash
+python3 scripts/m2_emergency_stop.py --data-dir /path/to/gui-operator/.state
+```
+
+For unattended runs, a dedicated X11 display remains strongly recommended.
 
 ## Testing
 

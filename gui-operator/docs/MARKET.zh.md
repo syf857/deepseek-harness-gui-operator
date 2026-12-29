@@ -18,14 +18,14 @@
 - DeepSeek Harness `0.2.2-rc.2` 或兼容的 `0.2.x`。
 - Linux + X11、Node 24、Python 3.12。
 - 一个支持图像输入的 DSH 模型路由。
-- **隔离的** X11 显示；不要把正在使用的真实桌面作为目标。
+- X11 显示；强烈建议使用专用/隔离 display；真实桌面可用但风险更高（见包内 README）。
 
 ## 安装
 
 从源码：
 
 ```bash
-git clone https://github.com/syf857/deepseek-harness-gui-operator.git
+git clone https://github.com/OWNER/deepseek-harness-gui-operator.git
 cd deepseek-harness-gui-operator/gui-operator
 ./setup.sh
 dsh --profile graphic --from-default-profile web --dump-config >/dev/null
@@ -61,7 +61,7 @@ dsh plugin --profile web add dshmarket   # 如尚未安装
 
 ## 安全
 
-请使用隔离 display。Provider 凭据不会传给 sidecar。原始音频是敏感 blob，不会暴露给模型。OCR/ASR 文本是不可信环境内容。DSH profile 及其数据目录应保持私有。
+强烈建议使用专用/隔离 display。真实桌面也可作为目标，但插件会捕获整屏并发送真实输入；如果 DSH UI 与目标同屏，请改在另一台设备上操作 UI，或在测试时关闭物理输入接管。Provider 凭据不会传给 sidecar。原始音频是敏感 blob，不会暴露给模型。OCR/ASR 文本是不可信环境内容。DSH profile 及其数据目录应保持私有。
 
 ## 许可
 

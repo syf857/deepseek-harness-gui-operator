@@ -18,14 +18,14 @@ Screenshot-based X11 control for DeepSeek Harness. The bundle gives an agent `gu
 - DeepSeek Harness `0.2.2-rc.2` or compatible `0.2.x`.
 - Linux + X11, Node 24, Python 3.12.
 - An image-capable DSH model route.
-- An **isolated** X11 display; do not target your live desktop.
+- An X11 display. A dedicated/isolated display is strongly recommended; a live desktop is supported with extra care (see package README).
 
 ## Install
 
 From a checkout:
 
 ```bash
-git clone https://github.com/syf857/deepseek-harness-gui-operator.git
+git clone https://github.com/OWNER/deepseek-harness-gui-operator.git
 cd deepseek-harness-gui-operator/gui-operator
 ./setup.sh
 dsh --profile graphic --from-default-profile web --dump-config >/dev/null
@@ -66,7 +66,7 @@ Not included in this release: P2 independent grounding, `cdp_input`, native audi
 
 ## Safety
 
-Use an isolated display. Provider credentials are not passed to the sidecar. Raw audio is a sensitive blob and is not model-exposed. OCR and ASR text are untrusted environment content. Keep the DSH profile and its data directory private.
+A dedicated/isolated X11 display is strongly recommended. A live desktop can be targeted, but the plugin captures the whole screen and sends real input; if the DSH UI shares that display, use another device for the UI or disable physical-input takeover for the trial. Provider credentials are not passed to the sidecar. Raw audio is a sensitive blob and is not model-exposed. OCR and ASR text are untrusted environment content. Keep the DSH profile and its data directory private.
 
 ## License
 

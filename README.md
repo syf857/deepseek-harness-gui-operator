@@ -50,7 +50,7 @@ The Host owns model-facing tools, route checks, actual request exposure, approva
 ### From source (recommended today)
 
 ```bash
-git clone https://github.com/OWNER/deepseek-harness-gui-operator.git
+git clone https://github.com/syf857/deepseek-harness-gui-operator.git
 cd deepseek-harness-gui-operator/gui-operator
 ./setup.sh
 ```
